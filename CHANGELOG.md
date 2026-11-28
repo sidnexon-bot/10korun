@@ -1,5 +1,10 @@
 # 10korun: přehled změn
 
+## 3.24.0 (29. 11. 2026)
+- Počítač (od šířky 769 px): vzhled ve stylu Microsoft Fluent (Windows 11, WinUI 3) se zeleným akcentem. Mica pozadí, obsahová vrstva se zaobleným rohem, levý panel jako NavigationView s plynule se posouvajícím indikátorem, karty, tabulky, faktury, přepínače, tlačítka, pole a zaškrtávátka, nabídky a dialogy s rozostřením, Nastavení jako karty nastavení. Světlý i tmavý režim.
+- Písmo Segoe UI Variable, záloha Selawik (Microsoft, SIL OFL; soubory ve fonts/). Tenké posuvníky jako ve Windows 11, animace podle Fluent (náběh, zvýraznění pod kurzorem, stisk), vypnou se při omezeném pohybu.
+- Telefon a tablet beze změny. Vypnutí: odebrat fluent.css a fluent.js z index.html.
+
 ## 3.23.0 (27. 11. 2026)
 - Nastavení je rozcestník místo jedné dlouhé stránky: skupiny Účetnictví (Organizace, Účetní období a uzávěrka, Sazby náhrad) a Data (Adresář kontaktů, Záloha a archiv, Historie změn) s barevnou ikonou a šipkou, dole Odhlásit se. Každá položka otevře podstránku s tlačítkem „Nastavení“ a nadpisem; podstránka se zapisuje do historie, takže tlačítko Zpět (i na Androidu) vrací na rozcestník. Funkce, tlačítka a údaje jsou beze změny, mění se jen členění. Vzhled podle platformy: iPhone seskupené bloky s ikonami v barevných čtvercích, Android Material 3 s tonálními kolečky.
 

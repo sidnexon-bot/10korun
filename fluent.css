@@ -436,6 +436,19 @@ html:root:root:root:root:root:root:root:root:root body:not(#fl) {
   .acct-form .field-group, .acct-form div.field { margin: 0 !important; }
   .acct-form label, .acct-form .field-group > label { font-size: 12px !important; color: var(--fl-text-2); }
   .acct-form input, .acct-form select { min-height: 28px !important; height: 28px; font-size: 13px !important; padding: 2px 8px !important; }
+  /* Účetnictví: dva panely vedle sebe přepínač Pokladna / Bankovní účet nepotřebují; v užším okně je naopak vidět jen jeden panel a přepínač zůstane */
+  .acct-switch { display: none !important; }
+  .acct-tools { margin: 16px 0 4px; }
+  @media (max-width: 1279px) {
+    .acct-switch { display: inline-flex !important; margin-bottom: 8px; }
+    #view-accounting[data-acct="cash"] #acct-bank, #view-accounting[data-acct="bank"] #acct-cash { display: none; }
+    #view-accounting[data-acct="bank"] .acct-tools { display: none; }
+    .acct-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  }
+  /* šipka rozbalovacího pole nesmí zasahovat do textu (pole s vlastním odsazením ji přebíjela) */
+  select, .acct-form select { padding-right: 28px !important; }
+  /* prázdný stav seznamu přes celou šířku a vlevo, ne uprostřed prvního sloupce */
+  #exp-list > div[style*="text-align:center"], #invoice-list-wrap > div[style*="text-align:center"], #contacts-list-wrap > div[style*="text-align:center"] { grid-column: 1 / -1; text-align: left !important; padding: 24px 12px !important; }
   /* faktury, kontakty, náhrady: řádky tabulky místo karet */
   .doc-list { display: block !important; }
   .doc-row, .inv-card, .exp-card { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--fl-divider) !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important; transition: background var(--fl-t-fast) linear; }

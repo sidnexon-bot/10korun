@@ -1,5 +1,10 @@
 # 10korun: přehled změn
 
+## 3.25.2 (29. 11. 2026)
+- Počítač: sjednocená tlačítka (výška 32 px, písmo 13 px, zaoblení 4 px; přepínače voleb 28 px) a pole (výška 32 px, zaoblení 4 px, i telefon, adresa a soubor). Odstraněna světlá skvrna sledující myš (seká se).
+- Dialogy (faktura, kontakt, počítání kasy, inventura) mají plnou plochu, pevnou hlavičku a patičku s tlačítky (dřív patička přetékala pod okraj okna) a položky faktury mají použitelnou šířku. Rozbalený záznam v Účetnictví a Kontaktech má tlačítka v řadě, ne roztažená.
+- Telefon a tablet beze změny.
+
 ## 3.25.1 (29. 11. 2026)
 - Počítač: opravy po kontrole rozložení. Účetnictví na šířce od 1280 px ukazuje Pokladnu a Bankovní účet vedle sebe bez zbytečného přepínače (pod touto šířkou zůstane jeden panel s přepínačem); šipka rozbalovacích polí už nezasahuje do textu; prázdné seznamy (Náhrady, Faktury, Kontakty) jsou zarovnané vlevo přes celou šířku.
 - Telefon a tablet beze změny.

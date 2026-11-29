@@ -407,6 +407,68 @@ html:root:root:root:root:root:root:root:root:root body:not(#fl) {
   .doc-filters > button { border: 0 !important; box-shadow: none !important; border-radius: 3px !important; }
   .doc-filters > button.active { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14) !important; }
   div.field, label.field, div.field:hover, div.field:focus-within { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0; min-height: 0; }
+  /* ── Landscape shell 10korun: hustota 13 px, pohled jako aplikace s pevnou lištou ─────────────── */
+  main { font-size: 13px; line-height: 18px; }
+  &.fl-split main { padding: 0 !important; height: calc(100vh - 8px); overflow: hidden; margin-top: 8px; min-height: 0; }
+  &.fl-split .view.active { display: block; height: 100%; overflow-y: auto; padding: 20px 28px 48px; }
+  &.fl-split .view.active:has(> .view-header:first-child) { padding-top: 0; }
+  &.fl-split .view-header { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 -28px 20px; padding: 10px 28px; background: var(--fl-layer); border-bottom: 1px solid var(--fl-divider); }
+  &.fl-split .view-header > .view-title { margin: 0; }
+  .view-title { font-family: var(--fl-font-display); font-size: 20px !important; line-height: 28px; font-weight: 600; letter-spacing: 0; }
+  &.fl-split .view-header > :last-child:not(:first-child) { margin-left: auto; }
+  .view-header button, .view-header .btn-primary, .view-header .btn-secondary { min-height: 28px !important; height: 28px; padding: 0 12px !important; font-size: 13px !important; }
+  .btn-primary, .btn-secondary, .btn-danger, .acct-tools button, .primary-btn { min-height: 28px; font-size: 13px !important; }
+  .btn-primary, .btn-secondary, .btn-danger { padding: 0 12px; height: 28px; line-height: 26px; }
+  /* přehled: čísla v pruhu místo karet */
+  .stats-row { display: flex !important; flex-wrap: wrap; gap: 8px 64px; padding: 4px 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--fl-divider); }
+  .stat-card { flex: 0 0 auto; min-width: 170px; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .stat-value { font-size: 26px !important; line-height: 34px !important; }
+  .transit-row, .backup-reminder { padding: 10px 14px !important; margin-bottom: 20px; border-radius: var(--fl-r-card) !important; }
+  .acct-card, .ledger, .kasa-table { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+  .acct-card { padding: 0 !important; }
+  .acct-grid { gap: 0 40px !important; align-items: start; }
+  /* účetnictví: formulář do mřížky přes šířku panelu */
+  .acct-form { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 12px; padding: 12px 0 !important; }
+  .acct-form > * { grid-column: span 2; }
+  .acct-form > .acct-span, .acct-form > .acct-form-head, .acct-form > .btn-group, .acct-form > button, .acct-form > .acct-switch { grid-column: 1 / -1; }
+  .acct-form > .field:has(> input[id$="-desc"]) { grid-column: span 4; }
+  .acct-form > .field:has(> input[id$="-party"]), .acct-form > .field:has(> select[id$="-dockind"]) { grid-column: span 3; }
+  .acct-form .field-group, .acct-form div.field { margin: 0 !important; }
+  .acct-form label, .acct-form .field-group > label { font-size: 12px !important; color: var(--fl-text-2); }
+  .acct-form input, .acct-form select { min-height: 28px !important; height: 28px; font-size: 13px !important; padding: 2px 8px !important; }
+  /* faktury, kontakty, náhrady: řádky tabulky místo karet */
+  .doc-list { display: block !important; }
+  .doc-row, .inv-card, .exp-card { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--fl-divider) !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important; transition: background var(--fl-t-fast) linear; }
+  .doc-row:hover { background: var(--fl-subtle-hover) !important; }
+  .inv-card .inv-main { display: grid !important; grid-template-columns: 96px 48px 150px minmax(0, 1.4fr) minmax(0, 1fr) 150px 130px 32px; grid-auto-rows: minmax(36px, auto); align-items: center; column-gap: 12px; padding: 0 12px !important; }
+  .inv-card .inv-r1 { display: contents !important; }
+  .inv-card .doc-date { grid-column: 1; grid-row: 1; }
+  .inv-card .doc-type { grid-column: 2; grid-row: 1; justify-self: start; }
+  .inv-card .doc-num { grid-column: 3; grid-row: 1; }
+  .inv-card .inv-name { grid-column: 4; grid-row: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .inv-card .inv-desc { grid-column: 5; grid-row: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fl-text-2); }
+  .inv-card .inv-r3 { grid-column: 6; grid-row: 1; display: flex; gap: 8px; align-items: center; }
+  .inv-card .doc-amount { grid-column: 7; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; }
+  .inv-card .inv-more { grid-column: 8; grid-row: 1; }
+  .inv-card .inv-code { display: none; }
+  .inv-card .cancel-note { grid-column: 1 / -1; grid-row: 2; padding: 0 0 8px; }
+  .inv-card.cancelled { opacity: 0.6; }
+  .doc-filters, .doc-filters button { font-size: 13px !important; }
+  #contacts-list-wrap .doc-list, #contacts-list-wrap > div { display: block; }
+  /* nastavení: dva panely */
+  &.fl-split #view-settings.active { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 40px; align-items: start; height: 100%; overflow: hidden; padding: 0 !important; }
+  &.fl-split #view-settings #st-hub, &.fl-split #view-settings.pane-open #st-hub { display: block !important; height: 100%; overflow-y: auto; padding: 16px 12px 40px 16px; border-right: 1px solid var(--fl-divider); }
+  &.fl-split #view-settings #st-hub .st-grp { background: transparent !important; border: 0 !important; box-shadow: none !important; margin: 0 0 4px; }
+  &.fl-split #view-settings #st-hub .view-title { font-size: 20px !important; padding: 0 8px 4px; }
+  &.fl-split #view-settings #st-hub h3.st-sec { margin: 14px 8px 4px; }
+  &.fl-split #view-settings #st-hub .st-nav { position: relative; min-height: 36px; padding: 4px 10px 4px 14px; border-radius: var(--fl-r-ctl) !important; }
+  &.fl-split #view-settings #st-hub .st-nav + .st-nav::before { display: none; }
+  &.fl-split #view-settings #st-hub .st-nsub, &.fl-split #view-settings #st-hub .st-nchev { display: none !important; }
+  &.fl-split #view-settings #st-hub .st-nav[data-sel] { background: var(--fl-subtle-hover) !important; font-weight: 600; }
+  &.fl-split #view-settings #st-hub .st-nav[data-sel]::after { content: ""; position: absolute; left: 3px; top: 50%; width: 3px; height: 16px; margin-top: -8px; border-radius: 2px; background: var(--fl-accent); }
+  &.fl-split #view-settings .st-pane.on { display: block; height: 100%; overflow-y: auto; padding: 24px 40px 56px; }
+  &.fl-split #view-settings .st-back, &.fl-split #view-settings [data-pane-back] { display: none !important; }
+  &.fl-split #view-settings .st-ptitle { font-size: 20px !important; margin: 0 0 16px !important; outline: none !important; }
 }
 }
 

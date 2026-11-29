@@ -1836,7 +1836,7 @@ function showView(id) {
   $('view-'+id).classList.add('active');
   document.querySelectorAll(`[data-view="${id}"]`).forEach(el=>el.classList.add('active'));
   $('mobile-header-title').textContent = VIEW_TITLES[id]||id;
-  if(id==='settings') stPane(null,false);
+  if(id==='settings') stPane(document.body.classList.contains('fl-split')?'org':null,false);   // počítač: vedle nabídky vždy otevřená podstránka
 }
 
 // Nastavení jako rozcestník: položka otevře podstránku (zapisuje se do historie, ať tlačítko Zpět vrací na rozcestník)
@@ -1845,6 +1845,7 @@ function stPane(k,push){
   const p=k&&v.querySelector(`.st-pane[data-pane="${k}"]`);
   v.querySelectorAll('.st-pane').forEach(x=>x.classList.toggle('on',x===p));
   v.classList.toggle('pane-open',!!p);
+  v.querySelectorAll('[data-pane-go]').forEach(b=>b.toggleAttribute('data-sel',b.dataset.paneGo===k));
   if(p&&push){try{history.pushState({stPane:k},'')}catch(e){}}
   window.scrollTo(0,0);
   if(p){const h=p.querySelector('.st-ptitle');if(h)h.focus({preventScroll:true});}

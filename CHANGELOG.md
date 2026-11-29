@@ -1,5 +1,9 @@
 # 10korun: přehled změn
 
+## 3.25.0 (29. 11. 2026)
+- Počítač (od šířky 1025 px): rozložení pro šířku. Každá obrazovka má pevnou lištu s názvem a akcemi a obsah se posouvá pod ní, základní písmo je 13 px a tlačítka 28 px. Přehled má čísla v pruhu místo karet, Účetnictví kompaktní formulář záznamu (méně řádků), Faktury jsou řádky tabulky (datum, typ, číslo, protistrana, popis, stav, částka) a Nastavení má dva panely (kategorie vlevo, obsah vpravo).
+- Telefon a tablet beze změny.
+
 ## 3.24.0 (29. 11. 2026)
 - Počítač (od šířky 769 px): vzhled ve stylu Microsoft Fluent (Windows 11, WinUI 3) se zeleným akcentem. Mica pozadí, obsahová vrstva se zaobleným rohem, levý panel jako NavigationView s plynule se posouvajícím indikátorem, karty, tabulky, faktury, přepínače, tlačítka, pole a zaškrtávátka, nabídky a dialogy s rozostřením, Nastavení jako karty nastavení. Světlý i tmavý režim.
 - Písmo Segoe UI Variable, záloha Selawik (Microsoft, SIL OFL; soubory ve fonts/). Tenké posuvníky jako ve Windows 11, animace podle Fluent (náběh, zvýraznění pod kurzorem, stisk), vypnou se při omezeném pohybu.

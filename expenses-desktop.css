@@ -1,0 +1,95 @@
+/* ════════════════════════════════════════════════════════════════════
+   10korun – Výdaje (expenses.html) pro počítače: Fluent, jeden široký sloupec, řádky místo karet.
+   Načítá se za fluent.css (tokeny, tlačítka, pole, nabídka profilu); od 769 px, telefon beze změny.
+   Specificita: redesign.css má pravidla s #id a mnoha :not(), proto je rodič záměrně těžký (stejně jako ve fluent.css).
+   ════════════════════════════════════════════════════════════════════ */
+@media (min-width: 769px) {
+html:root:root:root:root:root:root:root:root:root:root body:not(#fl):not(#fl-b) {
+
+  #ten-tint { display: none; }
+
+  /* přihlášení */
+  #screen-login.active { padding: 24px; }
+  .login-box { max-width: 380px; padding: 32px 32px 28px; background: var(--fl-card); border: 1px solid var(--fl-card-stroke); border-radius: var(--fl-r-overlay); box-shadow: var(--fl-shadow-dialog); }
+  .login-logo { font-family: var(--fl-font-display); font-size: 28px; font-weight: 600; letter-spacing: 0; }
+  .login-sub { font-size: 14px; color: var(--fl-text-2); margin: 6px 0 24px; }
+
+  /* stránka */
+  .wrap { max-width: 1000px; padding: 28px 40px 56px; }
+  .topbar { margin-bottom: 20px; }
+  .topbar h1 { font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: 0; }
+  .topbar .who { font-size: 13px; color: var(--fl-text-2); }
+  .avatar { width: 32px; height: 32px; }
+  .actions { gap: 8px; margin-bottom: 20px; }
+  .actions > button { flex: none !important; min-width: 140px; }
+
+  /* zůstatky: tři dlaždice vedle sebe */
+  .bal-table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0; overflow: visible; }
+  .bal-table caption { grid-column: 1 / -1; padding: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--fl-text); }
+  .bal-table tbody { display: contents; }
+  .bal-table tr { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: var(--fl-card); border: 1px solid var(--fl-card-stroke); border-radius: var(--fl-r-card); box-shadow: var(--fl-shadow-card); }
+  .bal-table th, .bal-table td { display: block; padding: 0 !important; border: 0 !important; text-align: left !important; }
+  .bal-table th { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--fl-text-2); }
+  .bal-table td { font-size: 20px; line-height: 28px; font-weight: 600; font-family: var(--fl-font-display); }
+
+  /* seznamy: jedna plocha, řádky oddělené čarou */
+  #drafts, #reports { margin-bottom: 24px; background: var(--fl-card); border: 1px solid var(--fl-card-stroke); border-radius: var(--fl-r-card); box-shadow: var(--fl-shadow-card); overflow: hidden; }
+  #drafts:empty, #reports:empty { display: none; }
+  .group-title { margin: 0; padding: 12px 16px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--fl-text); border-bottom: 1px solid var(--fl-divider); }
+  .empty { padding: 24px 16px; text-align: left; font-size: 14px; color: var(--fl-text-2); }
+  .exp-card { padding: 10px 16px !important; transition: background var(--fl-t-fast) linear; }
+  .exp-card:last-child { border-bottom: 0 !important; }
+  .exp-card:hover { background: var(--fl-subtle-hover) !important; }
+  .exp-title { font-size: 14px; line-height: 20px; font-weight: 600; }
+  .exp-sub { font-size: 12px; line-height: 16px; color: var(--fl-text-2); margin-top: 0; }
+  .exp-amount { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .note-red { margin: 4px 0 0; font-size: 12px; color: var(--fl-danger); }
+  .exp-top { display: contents; }
+  .draft-row { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .draft-row input[type=checkbox] { width: 18px; height: 18px; margin: 0; }
+  .draft-main, .exp-card:not(:has(.draft-row)) { display: grid; grid-template-columns: minmax(0, 1fr) 150px 240px; column-gap: 16px; align-items: center; }
+  .exp-top > :first-child { grid-column: 1; grid-row: 1; min-width: 0; }
+  .exp-top > :last-child { grid-column: 2; grid-row: 1; text-align: right; }
+  .exp-actions { grid-column: 3; grid-row: 1; margin: 0; gap: 8px; flex-wrap: nowrap; justify-content: flex-end; }
+  .exp-card .note-red { grid-column: 1 / -1; grid-row: 2; }
+  .exp-actions button { min-height: 28px; height: 28px; padding: 0 12px; border: 1px solid var(--fl-ctl-stroke); border-bottom-color: var(--fl-ctl-stroke-bottom); border-radius: var(--fl-r-ctl); font-size: 13px; font-weight: 400; background: var(--fl-ctl); color: var(--fl-text); white-space: nowrap; }
+  .exp-actions button:hover { background: var(--fl-ctl-hover); }
+  .exp-actions .a-no { color: var(--fl-danger); background: var(--fl-ctl); }
+  .badge { margin-top: 2px; }
+
+  /* výběr k vytvoření žádosti */
+  .select-bar { bottom: 20px; margin: 0 0 24px; padding: 10px 16px; border: 1px solid var(--fl-flyout-stroke); border-radius: var(--fl-r-card); background: var(--fl-card); box-shadow: var(--fl-shadow-flyout); justify-content: space-between; align-items: center; }
+  .select-bar .sum { display: flex; align-items: baseline; gap: 12px; font-size: 13px; }
+  .select-bar .sum b { display: inline; font-size: 16px; font-weight: 600; }
+  .link-row { margin: 0 0 8px; font-size: 13px; }
+  .link-row a { color: var(--fl-accent-text); font-weight: 400; }
+  .link-row a:hover { text-decoration: underline; }
+
+  /* dialogy: obsah leží přímo v .modal, proto odsazení dělá .modal a hlavička s patičkou ho záporným okrajem přesahují */
+  .modal-overlay .modal { max-width: 560px; padding: 0 24px 0 !important; }
+  .modal-overlay .modal-header { margin: 0 -24px 8px; padding: 20px 24px 8px; top: 0; }
+  .modal-title { font-family: var(--fl-font-display); font-size: 20px; line-height: 28px; font-weight: 600; }
+  .modal-close { width: 32px; height: 32px; min-height: 32px; border-radius: var(--fl-r-ctl); background: transparent; font-size: 14px; }
+  .modal-close:hover { background: var(--fl-subtle-hover); }
+  .modal-overlay .modal-footer { margin: 16px -24px 0 !important; padding: 16px 24px; justify-content: flex-end; }
+  .modal-footer button { flex: none; min-width: 96px; }
+  .field { margin-bottom: 12px; }
+  .field label { margin-bottom: 4px; font-size: 13px; font-weight: 400; color: var(--fl-text); }
+  .modal .stat-note, .exp-sub { font-size: 12px; }
+  table.rep { margin: 8px 0 12px; font-size: 13px; }
+  table.rep th { font-size: 12px; font-weight: 400; text-transform: none; color: var(--fl-text-2); padding: 6px 8px; border-bottom: 1px solid var(--fl-divider); }
+  table.rep td { padding: 7px 8px; border-bottom: 1px solid var(--fl-divider); }
+  .rep-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .rep-actions .btn-primary { grid-column: auto; }
+  .rep-actions button { min-width: 120px; }
+  .modal-overlay .modal:not(:has(.modal-footer)) { padding-bottom: 20px !important; }
+  .modal .rep-actions + .stat-note { margin-top: 12px; }
+
+  /* proplacení paliva: pole ve dvou sloupcích */
+  #modal-fuel .modal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-content: start; max-width: 720px; }
+  #modal-fuel .modal > :not(.field) { grid-column: 1 / -1; }
+  #modal-fuel #fu-car-wrap, #modal-fuel .field:has(#fu-cons) { grid-column: 1 / -1; }
+
+  #toast { border-radius: var(--fl-r-ctl); font-size: 13px; }
+}
+}

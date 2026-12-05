@@ -880,6 +880,7 @@
     @media (max-width: 767px) {
       .split-panel { grid-template-columns: 1fr; }
       .stats-row   { grid-template-columns: 1fr 1fr; }
+      .stats-row .stat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* Zůstatek přes celou šířku, ať se částka nezalamuje */
       main { padding-bottom: 120px; }
       /* seznamy dokladů a faktur: dva řádky (datum · typ · číslo · částka / popis), jinak se pětisloupcová mřížka nevejde */
       .list-header { display: none; }
@@ -1799,8 +1800,12 @@ const db   = initializeFirestore(app, { experimentalForceLongPolling: true, useF
 const storage = getStorage(app);
 
 const $ = id => document.getElementById(id);
-const fmt = n => Number(n).toLocaleString('cs-CZ') + ' Kč';
+// celé koruny bez desetin, jinak vždy dvě desetinná místa (dřív „13 237,5 Kč“ vedle „18 192,91 Kč“)
+const fmt = n => { const v = Number(n); return v.toLocaleString('cs-CZ', Number.isInteger(Math.round(v * 100) / 100) ? {maximumFractionDigits: 0} : {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '\u00a0Kč'; };   // pevná mezera: „Kč“ nikdy na samostatném řádku
 const fmtDate = d => d ? new Date(d).toLocaleDateString('cs-CZ') : '';
+// Velká částka v dlaždici Příjmy / Výdaje / Zůstatek se zmenší, aby nepřetekla (písmo nejméně 15 px)
+function fitStats(){ requestAnimationFrame(()=>document.querySelectorAll('.stats-row .stat-value').forEach(el=>{ el.style.fontSize=''; let fs=parseFloat(getComputedStyle(el).fontSize); el.style.whiteSpace='nowrap'; while(el.scrollWidth>el.clientWidth+1&&fs>15){ fs-=1; el.style.fontSize=fs+'px'; } })); }
+window.addEventListener('resize',()=>fitStats());
 const today = () => new Date().toISOString().slice(0,10);
 
 const ORG_BANK = '348479366/0300';
@@ -2021,7 +2026,9 @@ onAuthStateChanged(auth,async user=>{
 
   if(!user){currentUser=null;showScreen('screen-login');return;}
   currentUser=user;
-  ['avatar-img-desk','avatar-img-mob'].forEach(id=>{const el=$(id);if(el&&user.photoURL)el.src=user.photoURL;});
+  // bez fotky (nebo když se nenačte) iniciály místo ikony rozbitého obrázku
+  {const nm0=user.displayName||user.email||'?',in0=nm0.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+   ['avatar-img-desk','avatar-img-mob'].forEach(id=>{const el=$(id);if(!el)return;const box=el.parentElement,ini=()=>{el.style.display='none';if(box&&!box.querySelector('.av-ini')){const s=document.createElement('span');s.className='av-ini';s.textContent=in0;s.style.cssText='display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:#fff';box.appendChild(s);}};el.onerror=ini;if(user.photoURL)el.src=user.photoURL;else ini();});}
   $('sidebar-user-name').textContent=user.displayName||user.email;
   {const nm=user.displayName||user.email||'?',av=$('pm-avatar');$('pm-name').textContent=nm;$('pm-email').textContent=user.email||'';av.textContent='';
    const ini=()=>{av.textContent=nm.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();};
@@ -3189,7 +3196,7 @@ function renderStats(){
   const res=inc-exp;
   const bal=(orgData.cashInit||0)+(orgData.bankInit||0)+res; // zůstatek pokladny i banky včetně počátečního stavu
   $('stat-income').textContent=fmt(inc);$('stat-expense').textContent=fmt(exp);
-  $('stat-result').textContent=fmt(bal);renderCodeSummary();
+  $('stat-result').textContent=fmt(bal);fitStats();renderCodeSummary();
   $('stat-result').className='stat-value '+(bal>=0?'positive':'negative');
 }
 

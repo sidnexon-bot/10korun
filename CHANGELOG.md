@@ -1,5 +1,10 @@
 # 10korun: přehled změn
 
+## 3.25.5 (4. 12. 2026)
+- Částky v dlaždicích a přehledech: celé koruny bez desetin, jinak vždy dvě desetinná místa (dřív „13 237,5 Kč“ vedle „18 192,91 Kč“); „Kč“ se nikdy nezalomí na samostatný řádek. Dlaždice Zůstatek je na telefonu přes celou šířku a velká částka se v dlaždici sama zmenší, aby nepřetekla.
+- Profil bez fotky (nebo když se fotka nenačte) ukáže iniciály místo ikony rozbitého obrázku.
+- Výdaje: nadpis „Zůstatky“ už neořezává zaoblený roh tabulky (chyběl vršek písmene Z).
+
 ## 3.25.4 (1. 12. 2026)
 - Stavový řádek iPhonu (aplikace na ploše) teď sleduje režim aplikace, ne systému, stejně jako v 10chat: stránka jde pod průhledný stavový řádek (`apple-mobile-web-app-status-bar-style` = `black-translucent`, `viewport-fit=cover`), takže světlý nebo tmavý režim přepnutý v aplikaci změní i lištu nahoře. Obsah se odsadí o bezpečnou zónu, přilepené záhlaví drží pod ní a pevný proužek zakrývá obsah, který se pod stavovým řádkem posouvá. Barva lišty se přepíná i při změně třídy `dark` na `html` (platform.js), ne jen na `body`.
 
